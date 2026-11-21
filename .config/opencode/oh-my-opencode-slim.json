@@ -5,7 +5,7 @@
 		"oracle": {
 			"model": [
 				{
-					"id": "zai-coding-plan/glm-5.3",
+					"id": "console-z-ai/glm-5.3",
 					"variant": "max"
 				}
 			],
@@ -15,7 +15,7 @@
 			"orchestrator": {
 				"model": [
 					{
-						"id": "zai-coding-plan/glm-5.3",
+						"id": "console-z-ai/glm-5.3",
 						"variant": "low"
 					}
 				],
@@ -25,10 +25,10 @@
 		"fixer": {
 			"model": [
 				{
-					"id": "zai-coding-plan/glm-5.3-flash",
+					"id": "console-z-ai/glm-5.3-flash",
 					"variant": "low"
 				},
-				"zai-coding-plan/glm-4.7"
+				"console-z-ai/glm-4.7"
 			],
 				"skills": [],
 				"mcps": []
@@ -36,10 +36,10 @@
 			"designer": {
 				"model": [
 					{
-						"id": "zai-coding-plan/glm-5.3-flash",
+						"id": "console-z-ai/glm-5.3-flash",
 						"variant": "low"
 					},
-					"zai-coding-plan/glm-5.3"
+					"console-z-ai/glm-5.3"
 				],
 				"skills": ["agent-browser"],
 				"mcps": []
@@ -50,7 +50,7 @@
 						"id": "opencode-go/deepseek-v4.1-flash",
 						"variant": "low"
 					},
-					"zai-coding-plan/glm-4.7"
+					"console-z-ai/glm-4.7"
 				],
 				"skills": [],
 				"mcps": ["websearch", "context7", "grep_app"]
@@ -61,7 +61,7 @@
 						"id": "opencode-go/deepseek-v4.1-flash",
 						"variant": "low"
 					},
-					"zai-coding-plan/glm-4.7"
+					"console-z-ai/glm-4.7"
 				],
 				"skills": [],
 				"mcps": []
@@ -71,7 +71,7 @@
 	"disabled_agents": [],
 	"agents": {
 		"observer": {
-			"model": ["zai-coding-plan/glm-5.3-flash"]
+			"model": ["console-z-ai/glm-5.3-flash"]
 		}
 	},
 	"fallback": {
