@@ -1,2 +1,3 @@
 #!/bin/bash
 yay -Syu && flatpak update -y
+terminal-browser upgrade

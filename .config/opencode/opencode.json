@@ -3,10 +3,6 @@
   "lsp": true,
   "model": "opencode-go/mimo-v2.5-pro",
   "small_model": "console-z-ai/glm-4.7-flash",
-  "plugin": [
-    "oh-my-opencode-slim@latest",
-    "@cortexkit/opencode-magic-context@latest",
-  ],
   "mcp": {
     "unifi": {
       "type": "local",
@@ -178,5 +174,9 @@
   "compaction": {
     "auto": false,
     "prune": false
-  }
+  },
+  "plugins": [
+    "oh-my-opencode-slim@latest",
+    "@cortexkit/opencode-magic-context@latest"
+  ]
 }
