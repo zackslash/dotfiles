@@ -173,10 +173,65 @@
   },
   "compaction": {
     "auto": false,
-    "prune": false
+    "prune": false,
+    "background": false
   },
   "plugins": [
     "oh-my-opencode-slim@latest",
     "@cortexkit/opencode-magic-context@latest"
-  ]
+  ],
+  "providers": {
+    "local": {
+      "name": "Local (llama-swap)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "bonsai-2.5-27b-uncensored": {
+          "name": "Bonsai 2.5 27B Uncensored (local)",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 131072,
+            "output": 16384
+          },
+          "body": {
+            "chat_template_kwargs": {
+              "reasoning_effort": "xhigh"
+            }
+          },
+          "variants": [
+            {
+              "id": "thinking",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
+                }
+              }
+            },
+            {
+              "id": "medium",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "medium"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
 }

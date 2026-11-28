@@ -1,126 +1,209 @@
 {
-	"preset": "dynamic",
-	"presets": {
-		"dynamic": {
-		"oracle": {
-			"model": [
-				{
-					"id": "zai-coding-plan/glm-5.4",
-					"variant": "max"
-				}
-			],
-			"skills": [],
-			"mcps": []
-		},
-			"orchestrator": {
-				"model": [
-					{
-						"id": "zai-coding-plan/glm-5.4",
-						"variant": "high"
-					}
-				],
-          "skills": ["*"],
-          "mcps": ["websearch", "unifi", "nextdns", "dockhand"]
-			},
-		"fixer": {
-			"model": [
-				{
-					"id": "opencode-go/deepseek-v4.1-flash",
-					"variant": "high"
-				},
-				"console-z-ai/glm-4.7"
-			],
-				"skills": [],
-				"mcps": []
-			},
-			"designer": {
-				"model": [
-					{
-						"id": "opencode-go/deepseek-v4.1-flash",
-						"variant": "low"
-					},
-					"zai-coding-plan/glm-5.4"
-				],
-				"skills": ["agent-browser"],
-				"mcps": []
-			},
-			"librarian": {
-				"model": [
-					{
-						"id": "opencode-go/deepseek-v4.1-flash",
-						"variant": "low"
-					},
-					"console-z-ai/glm-4.7"
-				],
-				"skills": [],
-				"mcps": ["websearch", "context7", "grep_app"]
-			},
-			"explorer": {
-				"model": [
-					{
-						"id": "opencode-go/deepseek-v4.1-flash",
-						"variant": "low"
-					},
-					"console-z-ai/glm-4.7"
-				],
-				"skills": [],
-				"mcps": []
-			}
-		}
-	},
-	"disabled_agents": [],
-	"agents": {
-		"observer": {
-			"model": ["zai-coding-plan/glm-5.3-flash"]
-		}
-	},
-	"fallback": {
-		"enabled": true
-	},
-	"council": {
-		"timeout": 420000,
-		"councillor_execution_mode": "parallel",
-		"default_preset": "default",
-		"presets": {
-			"default": {
-				"alpha": {
-					"model": "opencode-go/qwen3.8-max"
-				},
-				"beta": {
-					"model": "opencode-go/deepseek-v4-pro"
-				},
-				"gamma": {
-					"model": "opencode-go/kimi-k3.1-pro"
-				}
-			},
-		"quick": {
-			"alpha": {
-				"model": "opencode-go/mimo-v2.5"
-			},
-			"beta": {
-				"model": "opencode-go/deepseek-v4.1-flash"
-			}
-		},
-		"heavy": {
-			"alpha": {
-				"model": "opencode-go/deepseek-v4-pro"
-			},
-			"beta": {
-				"model": "opencode-go/kimi-k2.7-code"
-			},
-			"gamma": {
-				"model": "opencode-go/minimax-m3"
-			},
-			"delta": {
-				"model": "opencode-go/mimo-v2.5-pro"
-			},
-			"echo": {
-				"model": "opencode-go/qwen3.7-plus"
-			}
-		}
-		}
-	},
-	"multiplexer": {
-		"type": "none"
-	}
+  "preset": "dynamic",
+  "presets": {
+    "dynamic": {
+      "oracle": {
+        "model": [
+          {
+            "id": "zai-coding-plan/glm-5.4",
+            "variant": "max"
+          }
+        ],
+        "skills": [],
+        "mcps": []
+      },
+      "orchestrator": {
+        "model": [
+          {
+            "id": "zai-coding-plan/glm-5.4",
+            "variant": "high"
+          }
+        ],
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "websearch",
+          "unifi",
+          "nextdns",
+          "dockhand"
+        ]
+      },
+      "fixer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "high"
+          },
+          "console-z-ai/glm-4.7"
+        ],
+        "skills": [],
+        "mcps": []
+      },
+      "designer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "low"
+          },
+          "zai-coding-plan/glm-5.4"
+        ],
+        "skills": [
+          "agent-browser"
+        ],
+        "mcps": []
+      },
+      "librarian": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "low"
+          },
+          "console-z-ai/glm-4.7"
+        ],
+        "skills": [],
+        "mcps": [
+          "websearch",
+          "context7",
+          "grep_app"
+        ]
+      },
+      "explorer": {
+        "model": [
+          {
+            "id": "opencode-go/deepseek-v4.1-flash",
+            "variant": "low"
+          },
+          "console-z-ai/glm-4.7"
+        ],
+        "skills": [],
+        "mcps": []
+      },
+      "observer": {
+        "model": [
+          "zai-coding-plan/glm-5.3-flash"
+        ]
+      }
+    },
+    "local": {
+      "orchestrator": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "websearch",
+          "unifi",
+          "nextdns",
+          "dockhand"
+        ],
+        "variant": "thinking"
+      },
+      "oracle": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "fixer": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "designer": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "skills": [
+          "agent-browser"
+        ],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "librarian": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [
+          "websearch",
+          "context7",
+          "grep_app"
+        ],
+        "variant": "thinking"
+      },
+      "explorer": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "observer": {
+        "model": [
+          "local/bonsai-2.5-27b-uncensored"
+        ],
+        "variant": "thinking"
+      }
+    }
+  },
+  "disabled_agents": [],
+  "agents": {},
+  "fallback": {
+    "enabled": true
+  },
+  "council": {
+    "timeout": 420000,
+    "councillor_execution_mode": "parallel",
+    "default_preset": "default",
+    "presets": {
+      "default": {
+        "alpha": {
+          "model": "opencode-go/qwen3.8-max"
+        },
+        "beta": {
+          "model": "opencode-go/deepseek-v4-pro"
+        },
+        "gamma": {
+          "model": "opencode-go/kimi-k3.1-pro"
+        }
+      },
+      "quick": {
+        "alpha": {
+          "model": "opencode-go/mimo-v2.5"
+        },
+        "beta": {
+          "model": "opencode-go/deepseek-v4.1-flash"
+        }
+      },
+      "heavy": {
+        "alpha": {
+          "model": "opencode-go/deepseek-v4-pro"
+        },
+        "beta": {
+          "model": "opencode-go/kimi-k2.7-code"
+        },
+        "gamma": {
+          "model": "opencode-go/minimax-m3"
+        },
+        "delta": {
+          "model": "opencode-go/mimo-v2.5-pro"
+        },
+        "echo": {
+          "model": "opencode-go/qwen3.7-plus"
+        }
+      }
+    }
+  },
+  "multiplexer": {
+    "type": "none"
+  }
 }
