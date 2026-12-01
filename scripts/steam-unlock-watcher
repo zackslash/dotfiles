@@ -6,6 +6,15 @@
 #   streaming_log.txt       "Streaming started to <client>"  -> unlock
 #   remote_connections.txt  "Client <id> (<name>) disconnected: <reason>" -> lock
 #
+# Both arms are scoped to an active stream. The disconnect arm only
+# locks if THIS watcher unlocked the session for a stream that has not
+# been relocked yet (stream_active, mirrored to ACTIVE_FLAG so the owed
+# relock survives a service restart mid-stream). A Deck that merely
+# powers on or wakes registers its presence and drops it seconds later
+# ("told us it was offline" / "ping timeout") with no stream at all -
+# that must never lock the desktop (2026-12-01: turning the Deck on
+# locked the locally-used session).
+#
 # Why presence, not ">>> Stopped desktop stream": that marker only means
 # the *desktop capture surface* ended. Steam also writes it MID-SESSION
 # when switching between desktop and in-game overlay capture
@@ -52,8 +61,9 @@ RLOG="$HOME/.local/share/Steam/logs/remote_connections.txt"
 LOCK_DELAY=4   # quiet seconds after a disconnect before locking
 MINIMIZE_ALL="$HOME/scripts/cosmic-minimize-all"
 STATE_FILE="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/steam-unlock.minimized"
+ACTIVE_FLAG="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/steam-unlock.active"
 
-for cmd in tail sed cat loginctl awk id; do
+for cmd in tail sed cat loginctl awk id touch; do
     command -v "$cmd" >/dev/null 2>&1 || { echo "FATAL: $cmd not found"; exit 1; }
 done
 
@@ -69,7 +79,10 @@ session_action() {  # session_action unlock|lock
         echo "no seat0 session found - cannot ${action} session"
         return 1
     fi
-    loginctl "${action}-session" "$sid" || echo "${action}-session $sid failed (exit $?)"
+    loginctl "${action}-session" "$sid"
+    local rc=$?
+    [ "$rc" -eq 0 ] || echo "${action}-session $sid failed (exit $rc)"
+    return "$rc"
 }
 
 unlock_and_clear_desktop() {
@@ -117,6 +130,8 @@ restore_windows() {
 echo "watching Steam streaming + remote-connection logs"
 
 pending_lock=0
+stream_active=0
+[ -f "$ACTIVE_FLAG" ] && stream_active=1   # restarted mid-stream: still owe the relock
 
 # Two tagged, unbuffered tails merged into one stream. -n0 starts at EOF
 # so service restarts never replay old events; -F survives Steam's log
@@ -146,8 +161,13 @@ while :; do
     if [ -z "$line" ]; then
         if [ "$pending_lock" -eq 1 ]; then
             pending_lock=0
-            echo "Remote Play client disconnected - locking session"
-            session_action lock
+            echo "Remote Play stream ended (client disconnected) - locking session"
+            if session_action lock; then
+                stream_active=0
+                rm -f "$ACTIVE_FLAG"
+            else
+                echo "lock failed - keeping ${ACTIVE_FLAG##*/} to retry on the next disconnect"
+            fi
             restore_windows
         fi
         continue
@@ -157,6 +177,8 @@ while :; do
     "[S] "*"Streaming started to"*)
         peer="${line##*Streaming started to }"
         pending_lock=0
+        stream_active=1
+        touch "$ACTIVE_FLAG" 2>/dev/null || echo "cannot write ${ACTIVE_FLAG##*/} - a restart mid-stream loses the relock"
         echo "Remote Play stream started (${peer}) - unlocking session"
         unlock_and_clear_desktop
         ;;
@@ -165,8 +187,13 @@ while :; do
         pending_lock=0
         ;;
     "[P] "*" disconnected: "*)
-        echo "Remote Play client presence ended (${line#"[P] "})"
-        pending_lock=1
+        if [ "$stream_active" -eq 1 ]; then
+            echo "Remote Play client presence ended (${line#"[P] "})"
+            pending_lock=1
+        else
+            # presence only (Deck boot/wake, network flap) - no stream, no lock
+            echo "presence ended, no active stream - ignoring (${line#"[P] "})"
+        fi
         ;;
     esac
 done < <(
