@@ -189,8 +189,8 @@
         "apiKey": "local"
       },
       "models": {
-        "bonsai-2.5-27b-uncensored": {
-          "name": "Bonsai 2.5 27B Uncensored (local)",
+        "qwen4-35b-a3b-uncensored": {
+          "name": "Qwen4 35B A3B Uncensored (local)",
           "capabilities": {
             "tools": true,
             "input": [
@@ -222,10 +222,10 @@
               }
             },
             {
-              "id": "medium",
+              "id": "low",
               "body": {
                 "chat_template_kwargs": {
-                  "reasoning_effort": "medium"
+                  "reasoning_effort": "low"
                 }
               }
             }

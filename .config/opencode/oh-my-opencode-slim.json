@@ -88,7 +88,7 @@
     "local": {
       "orchestrator": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [
           "*"
@@ -103,7 +103,7 @@
       },
       "oracle": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [],
         "mcps": [],
@@ -111,7 +111,7 @@
       },
       "fixer": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [],
         "mcps": [],
@@ -119,7 +119,7 @@
       },
       "designer": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [
           "agent-browser"
@@ -129,7 +129,7 @@
       },
       "librarian": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [],
         "mcps": [
@@ -141,7 +141,7 @@
       },
       "explorer": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [],
         "mcps": [],
@@ -149,7 +149,7 @@
       },
       "observer": {
         "model": [
-          "local/bonsai-2.5-27b-uncensored"
+          "local/qwen4-35b-a3b-uncensored"
         ],
         "variant": "thinking"
       }
