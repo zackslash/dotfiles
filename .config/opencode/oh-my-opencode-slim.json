@@ -15,8 +15,8 @@
       "orchestrator": {
         "model": [
           {
-            "id": "zai-coding-plan/glm-5.4",
-            "variant": "high"
+            "id": "local/qwen4-35b-a3b-uncensored",
+            "variant": "thinking"
           }
         ],
         "skills": [
