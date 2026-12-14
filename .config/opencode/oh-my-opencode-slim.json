@@ -5,8 +5,8 @@
       "oracle": {
         "model": [
           {
-            "id": "zai-coding-plan/glm-5.4",
-            "variant": "max"
+            "id": "opencode-go/qwen4-max",
+            "variant": "xhigh"
           }
         ],
         "skills": [],
@@ -21,12 +21,6 @@
         ],
         "skills": [
           "*"
-        ],
-        "mcps": [
-          "websearch",
-          "unifi",
-          "nextdns",
-          "dockhand"
         ]
       },
       "fixer": {
@@ -35,7 +29,7 @@
             "id": "opencode-go/deepseek-v4.1-flash",
             "variant": "high"
           },
-          "console-z-ai/glm-4.7"
+          "opencode/deepseek-v4.1-flash-free"
         ],
         "skills": [],
         "mcps": []
@@ -45,28 +39,12 @@
           {
             "id": "opencode-go/deepseek-v4.1-flash",
             "variant": "low"
-          },
-          "zai-coding-plan/glm-5.4"
+          }
         ],
         "skills": [
           "agent-browser"
         ],
         "mcps": []
-      },
-      "librarian": {
-        "model": [
-          {
-            "id": "opencode-go/deepseek-v4.1-flash",
-            "variant": "low"
-          },
-          "console-z-ai/glm-4.7"
-        ],
-        "skills": [],
-        "mcps": [
-          "websearch",
-          "context7",
-          "grep_app"
-        ]
       },
       "explorer": {
         "model": [
@@ -74,14 +52,17 @@
             "id": "opencode-go/deepseek-v4.1-flash",
             "variant": "low"
           },
-          "console-z-ai/glm-4.7"
+          "opencode/deepseek-v4.1-flash-free"
         ],
         "skills": [],
-        "mcps": []
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ]
       },
       "observer": {
         "model": [
-          "zai-coding-plan/glm-5.3-flash"
+          "opencode-go/glm-5.3-flash"
         ]
       }
     },
@@ -92,12 +73,6 @@
         ],
         "skills": [
           "*"
-        ],
-        "mcps": [
-          "websearch",
-          "unifi",
-          "nextdns",
-          "dockhand"
         ],
         "variant": "thinking"
       },
@@ -127,24 +102,15 @@
         "mcps": [],
         "variant": "thinking"
       },
-      "librarian": {
-        "model": [
-          "local/qwen4-35b-a3b-uncensored"
-        ],
-        "skills": [],
-        "mcps": [
-          "websearch",
-          "context7",
-          "grep_app"
-        ],
-        "variant": "thinking"
-      },
       "explorer": {
         "model": [
           "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [],
-        "mcps": [],
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ],
         "variant": "thinking"
       },
       "observer": {
@@ -161,8 +127,6 @@
     "enabled": true
   },
   "council": {
-    "timeout": 420000,
-    "councillor_execution_mode": "parallel",
     "default_preset": "default",
     "presets": {
       "default": {
@@ -178,7 +142,7 @@
       },
       "quick": {
         "alpha": {
-          "model": "opencode-go/mimo-v2.5"
+          "model": "opencode-go/mimo-v2.6-flash"
         },
         "beta": {
           "model": "opencode-go/deepseek-v4.1-flash"
@@ -189,13 +153,13 @@
           "model": "opencode-go/deepseek-v4-pro"
         },
         "beta": {
-          "model": "opencode-go/kimi-k2.7-code"
+          "model": "opencode-go/kimi-k3.1-pro"
         },
         "gamma": {
           "model": "opencode-go/minimax-m3"
         },
         "delta": {
-          "model": "opencode-go/mimo-v2.5-pro"
+          "model": "opencode-go/mimo-v2.6-pro"
         },
         "echo": {
           "model": "opencode-go/qwen3.7-plus"

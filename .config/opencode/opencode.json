@@ -1,179 +1,498 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "lsp": true,
-  "model": "opencode-go/mimo-v2.5-pro",
-  "small_model": "console-z-ai/glm-4.7-flash",
+  "model": "local/qwen4-35b-a3b-uncensored",
+  "agents": {
+    "title": {
+      "model": "opencode-go/mimo-v2.6-flash"
+    }
+  },
   "mcp": {
-    "unifi": {
-      "type": "local",
-      "command": [
-        "/home/luke/.local/bin/uvx",
-        "unifi-network-mcp@latest"
-      ],
-      "enabled": true,
-      "environment": {
-        "UNIFI_HOST": "192.168.188.1",
-        "UNIFI_USERNAME": "mcp-readonly",
-        "UNIFI_PASSWORD": "{env:UNIFI_PASSWORD}",
-        "UNIFI_TOOL_REGISTRATION_MODE": "lazy"
+    "servers": {
+      "unifi": {
+        "type": "local",
+        "command": [
+          "/home/luke/.local/bin/uvx",
+          "unifi-network-mcp@latest"
+        ],
+        "environment": {
+          "UNIFI_HOST": "192.168.188.1",
+          "UNIFI_USERNAME": "mcp-readonly",
+          "UNIFI_PASSWORD": "{env:UNIFI_PASSWORD}",
+          "UNIFI_TOOL_REGISTRATION_MODE": "lazy"
+        }
       }
     }
   },
-  "permission": {
-    "lsp": "allow",
-    "read": "allow",
-    "list": "allow",
-    "glob": "allow",
-    "grep": "allow",
-    "edit": "allow",
-    "webfetch": "allow",
-    "websearch": "allow",
-    "task": "allow",
-    "external_directory": "ask",
-    "bash": {
-      "*": "ask",
-      "pwd": "allow",
-      "ls *": "allow",
-      "cat *": "allow",
-      "cat .env*": "deny",
-      "cat *.pem": "deny",
-      "cat *.key": "deny",
-      "ctest *": "allow",
-      "head *": "allow",
-      "head .env*": "deny",
-      "tail *": "allow",
-      "tail .env*": "deny",
-      "wc *": "allow",
-      "grep *": "allow",
-      "which *": "allow",
-      "echo *": "ask",
-      "mkdir *": "ask",
-      "touch *": "allow",
-      "dirname *": "allow",
-      "basename *": "allow",
-      "realpath *": "allow",
-      "readlink *": "allow",
-      "date": "allow",
-      "uname *": "allow",
-      "VBoxManage *": "allow",
-      "sleep": "allow",
-      "sleep *": "allow",
-      "cp *": "ask",
-      "mv *": "ask",
-      "rm *": "ask",
-      "gh issue list *": "allow",
-      "gh issue view *": "allow",
-      "gh pr list *": "allow",
-      "gh pr view *": "allow",
-      "gh run list *": "allow",
-      "gh run view *": "allow",
-      "gh run watch *": "allow",
-      "git status *": "allow",
-      "git diff *": "allow",
-      "git log *": "allow",
-      "git show *": "allow",
-      "git branch *": "ask",
-      "git branch --list *": "allow",
-      "git branch -a": "allow",
-      "git rev-parse *": "allow",
-      "git remote -v": "allow",
-      "git remote show *": "allow",
-      "git ls-files *": "allow",
-      "git fetch *": "allow",
-      "git stash list *": "allow",
-      "git describe *": "allow",
-      "git shortlog *": "allow",
-      "git blame *": "allow",
-      "git grep *": "allow",
-      "git -C * status *": "allow",
-      "git -C * diff *": "allow",
-      "git -C * log *": "allow",
-      "git -C * show *": "allow",
-      "git -C * branch *": "ask",
-      "git -C * branch --list *": "allow",
-      "git -C * branch -a": "allow",
-      "git -C * rev-parse *": "allow",
-      "git -C * ls-files *": "allow",
-      "git -C * remote -v": "allow",
-      "git --git-dir=* --work-tree=* status *": "allow",
-      "git --git-dir=* --work-tree=* diff *": "allow",
-      "git --git-dir=* --work-tree=* log *": "allow",
-      "git --git-dir=* --work-tree=* show *": "allow",
-      "git --git-dir=* --work-tree=* branch *": "ask",
-      "git --git-dir=* --work-tree=* branch --list *": "allow",
-      "git --git-dir=* --work-tree=* branch -a": "allow",
-      "git --git-dir=* --work-tree=* rev-parse *": "allow",
-      "git --git-dir=* --work-tree=* ls-files *": "allow",
-      "git -c *": "ask",
-      "git add *": "ask",
-      "git commit *": "ask",
-      "git push --force-with-lease *": "ask",
-      "git push --force *": "deny",
-      "git push * --force*": "deny",
-      "git push *": "ask",
-      "git pull *": "ask",
-      "git switch *": "ask",
-      "git checkout *": "ask",
-      "git merge *": "ask",
-      "git rebase *": "ask",
-      "git cherry-pick *": "ask",
-      "git stash *": "ask",
-      "git restore *": "ask",
-      "git tag *": "ask",
-      "git config *": "deny",
-      "git reset *": "deny",
-      "git clean *": "deny",
-      "go test": "allow",
-      "go test *": "allow",
-      "go build *": "allow",
-      "go vet *": "allow",
-      "go fmt *": "allow",
-      "go env": "allow",
-      "go env -json": "allow",
-      "go list .": "allow",
-      "go list ./...": "allow",
-      "go list -json .": "allow",
-      "go list -json ./...": "allow",
-      "gofmt": "allow",
-      "gofmt *": "allow",
-      "go mod tidy": "ask",
-      "go get *": "ask",
-      "go run *": "ask",
-      "go generate *": "ask",
-      "pytest *": "allow",
-      "cargo test *": "allow",
-      "cargo build *": "allow",
-      "cargo check *": "allow",
-      "npm test": "allow",
-      "pnpm test": "allow",
-      "npm install *": "ask",
-      "pnpm add *": "ask",
-      "yarn add *": "ask",
-      "pip install *": "ask",
-      "uv pip *": "ask",
-      "cargo add *": "ask",
-      "brew *": "ask",
-      "apt *": "ask",
-      "docker *": "ask",
-      "make *": "ask",
-      "curl *": "ask",
-      "wget *": "ask",
-      "node *": "ask",
-      "python *": "ask",
-      "python3 *": "ask",
-      "ruby *": "ask",
-      "npx *": "ask",
-      "chmod *": "deny",
-      "chown *": "deny",
-      "sh *": "deny",
-      "bash *": "deny",
-      "eval *": "deny",
-      "sudo *": "deny"
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pwd",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "date",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "tail *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "wc *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "which *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "touch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dirname *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "basename *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "realpath *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "readlink *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "uname *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "sleep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "VBoxManage *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ctest *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh issue list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh issue view *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr view *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh run list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh run view *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh run watch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch --list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -a",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git rev-parse *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote -v",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git remote show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git ls-files *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git fetch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git describe *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git shortlog *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git blame *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * branch --list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * branch -a",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * rev-parse *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * ls-files *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git -C * remote -v",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* show *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* branch --list *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* branch -a",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* rev-parse *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git --git-dir=* --work-tree=* ls-files *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go vet *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go fmt *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go env",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go env -json",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go list .",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go list ./...",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go list -json .",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "go list -json ./...",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gofmt *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pytest *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo check *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "npm test",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pnpm test",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat .env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *.key",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "head .env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "tail .env*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push * --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git config *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "chmod *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "chown *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "sh *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "bash *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "eval *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "sudo *",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
     }
-  },
+  ],
   "compaction": {
     "auto": false,
-    "prune": false,
     "background": false
   },
   "plugins": [
@@ -204,7 +523,7 @@
             }
           },
           "limit": {
-            "context": 131072,
+            "context": 262144,
             "output": 16384
           },
           "body": {
