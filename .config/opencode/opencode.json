@@ -496,8 +496,8 @@
     "background": false
   },
   "plugins": [
-    "oh-my-opencode-slim@latest",
-    "@cortexkit/opencode-magic-context@latest"
+    "oh-my-opencode-slim",
+    "@cortexkit/opencode-magic-context"
   ],
   "providers": {
     "local": {
