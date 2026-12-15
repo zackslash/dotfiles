@@ -4,7 +4,7 @@
   "model": "local/qwen4-35b-a3b-uncensored",
   "agents": {
     "title": {
-      "model": "opencode-go/mimo-v2.6-flash"
+      "model": "local-title/supra-title-50m"
     }
   },
   "mcp": {
@@ -523,7 +523,7 @@
             }
           },
           "limit": {
-            "context": 262144,
+            "context": 131072,
             "output": 16384
           },
           "body": {
@@ -549,6 +549,38 @@
               }
             }
           ]
+        }
+      }
+    },
+    "local-title": {
+      "name": "Local Title (Supra 50M)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:5802/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "supra-title-50m": {
+          "name": "Supra Title 50M (local)",
+          "capabilities": {
+            "tools": false,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 5120,
+            "output": 24
+          },
+          "body": {
+            "temperature": 0.4,
+            "top_p": 0.85,
+            "top_k": 40,
+            "repeat_penalty": 1.2
+          }
         }
       }
     }
