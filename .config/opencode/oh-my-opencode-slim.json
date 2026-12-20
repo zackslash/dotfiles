@@ -119,6 +119,108 @@
         ],
         "variant": "thinking"
       }
+    },
+    "z-ai": {
+      "oracle": {
+        "model": [
+          "zai-coding-plan/glm-5.4"
+        ],
+        "skills": [],
+        "mcps": []
+      },
+      "orchestrator": {
+        "model": [
+          "zai-coding-plan/glm-5.4"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "fixer": {
+        "model": [
+          "zai-coding-plan/glm-5.4"
+        ],
+        "skills": [],
+        "mcps": []
+      },
+      "designer": {
+        "model": [
+          "zai-coding-plan/glm-5.4"
+        ],
+        "skills": [
+          "agent-browser"
+        ],
+        "mcps": []
+      },
+      "explorer": {
+        "model": [
+          "zai-coding-plan/glm-5.4"
+        ],
+        "skills": [],
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ]
+      },
+      "observer": {
+        "model": [
+          "zai-coding-plan/glm-5.4"
+        ]
+      }
+    },
+    "local-only": {
+      "orchestrator": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "skills": [
+          "*"
+        ],
+        "variant": "thinking"
+      },
+      "oracle": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "fixer": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "designer": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "skills": [
+          "agent-browser"
+        ],
+        "mcps": [],
+        "variant": "thinking"
+      },
+      "explorer": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [
+          "context7",
+          "gh_grep"
+        ],
+        "variant": "thinking"
+      },
+      "observer": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "variant": "thinking"
+      }
     }
   },
   "disabled_agents": [],

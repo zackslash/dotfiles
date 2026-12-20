@@ -24,7 +24,7 @@
     "sidebar": "auto",
     "scrollbar": true,
     "thinking": "hide",
-    "permissions": "prompt"
+    "permissions": "autoaccept"
   },
   "animations": true,
   "tabs": {

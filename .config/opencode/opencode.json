@@ -493,7 +493,8 @@
   ],
   "compaction": {
     "auto": false,
-    "background": false
+    "background": false,
+    "prune": false
   },
   "plugins": [
     "oh-my-opencode-slim",
