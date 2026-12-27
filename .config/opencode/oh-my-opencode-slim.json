@@ -5,8 +5,8 @@
       "oracle": {
         "model": [
           {
-            "id": "opencode-go/qwen4-max",
-            "variant": "xhigh"
+            "id": "opencode-go/deepseek-v4-pro",
+            "variant": "max"
           }
         ],
         "skills": [],
@@ -16,7 +16,7 @@
         "model": [
           {
             "id": "local/qwen4-35b-a3b-uncensored",
-            "variant": "thinking"
+            "variant": "high"
           }
         ],
         "skills": [
@@ -74,7 +74,13 @@
         "skills": [
           "*"
         ],
-        "variant": "thinking"
+        "mcps": [
+          "websearch",
+          "unifi",
+          "nextdns",
+          "dockhand"
+        ],
+        "variant": "high"
       },
       "oracle": {
         "model": [
@@ -82,7 +88,7 @@
         ],
         "skills": [],
         "mcps": [],
-        "variant": "thinking"
+        "variant": "high"
       },
       "fixer": {
         "model": [
@@ -90,7 +96,7 @@
         ],
         "skills": [],
         "mcps": [],
-        "variant": "thinking"
+        "variant": "high"
       },
       "designer": {
         "model": [
@@ -100,24 +106,33 @@
           "agent-browser"
         ],
         "mcps": [],
-        "variant": "thinking"
+        "variant": "high"
+      },
+      "librarian": {
+        "model": [
+          "local/qwen4-35b-a3b-uncensored"
+        ],
+        "skills": [],
+        "mcps": [
+          "websearch",
+          "context7",
+          "grep_app"
+        ],
+        "variant": "high"
       },
       "explorer": {
         "model": [
           "local/qwen4-35b-a3b-uncensored"
         ],
         "skills": [],
-        "mcps": [
-          "context7",
-          "gh_grep"
-        ],
-        "variant": "thinking"
+        "mcps": [],
+        "variant": "high"
       },
       "observer": {
         "model": [
           "local/qwen4-35b-a3b-uncensored"
         ],
-        "variant": "thinking"
+        "variant": "high"
       }
     },
     "z-ai": {
@@ -176,7 +191,7 @@
         "skills": [
           "*"
         ],
-        "variant": "thinking"
+        "variant": "high"
       },
       "oracle": {
         "model": [
@@ -184,7 +199,7 @@
         ],
         "skills": [],
         "mcps": [],
-        "variant": "thinking"
+        "variant": "high"
       },
       "fixer": {
         "model": [
@@ -192,7 +207,7 @@
         ],
         "skills": [],
         "mcps": [],
-        "variant": "thinking"
+        "variant": "high"
       },
       "designer": {
         "model": [
@@ -202,7 +217,7 @@
           "agent-browser"
         ],
         "mcps": [],
-        "variant": "thinking"
+        "variant": "high"
       },
       "explorer": {
         "model": [
@@ -213,13 +228,13 @@
           "context7",
           "gh_grep"
         ],
-        "variant": "thinking"
+        "variant": "high"
       },
       "observer": {
         "model": [
           "local/qwen4-35b-a3b-uncensored"
         ],
-        "variant": "thinking"
+        "variant": "high"
       }
     }
   },

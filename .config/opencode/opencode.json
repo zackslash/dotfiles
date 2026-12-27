@@ -457,31 +457,6 @@
     },
     {
       "action": "shell",
-      "resource": "chmod *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "chown *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "sh *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "bash *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "eval *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
       "resource": "sudo *",
       "effect": "deny"
     },
@@ -493,12 +468,11 @@
   ],
   "compaction": {
     "auto": false,
-    "background": false,
-    "prune": false
+    "background": false
   },
   "plugins": [
     "oh-my-opencode-slim",
-    "@cortexkit/opencode-magic-context"
+    "@cortexkit/opencode-magic-context@latest"
   ],
   "providers": {
     "local": {
@@ -529,15 +503,15 @@
           },
           "body": {
             "chat_template_kwargs": {
-              "reasoning_effort": "xhigh"
+              "reasoning_effort": "high"
             }
           },
           "variants": [
             {
-              "id": "thinking",
+              "id": "off",
               "body": {
                 "chat_template_kwargs": {
-                  "reasoning_effort": "xhigh"
+                  "enable_thinking": false
                 }
               }
             },
@@ -546,6 +520,22 @@
               "body": {
                 "chat_template_kwargs": {
                   "reasoning_effort": "low"
+                }
+              }
+            },
+            {
+              "id": "high",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "high"
+                }
+              }
+            },
+            {
+              "id": "xhigh",
+              "body": {
+                "chat_template_kwargs": {
+                  "reasoning_effort": "xhigh"
                 }
               }
             }
