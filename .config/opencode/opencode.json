@@ -521,7 +521,7 @@
                 "chat_template_kwargs": {
                   "reasoning_effort": "low"
                 },
-                "reasoning_budget_tokens": 2048
+                "reasoning_budget_tokens": 4096
               }
             },
             {
