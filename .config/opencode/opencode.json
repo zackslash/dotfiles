@@ -520,7 +520,8 @@
               "body": {
                 "chat_template_kwargs": {
                   "reasoning_effort": "low"
-                }
+                },
+                "reasoning_budget_tokens": 2048
               }
             },
             {
@@ -528,7 +529,8 @@
               "body": {
                 "chat_template_kwargs": {
                   "reasoning_effort": "high"
-                }
+                },
+                "reasoning_budget_tokens": 8192
               }
             },
             {

@@ -16,7 +16,7 @@
         "model": [
           {
             "id": "local/qwen4-35b-a3b-uncensored",
-            "variant": "high"
+            "variant": "low"
           }
         ],
         "skills": [
