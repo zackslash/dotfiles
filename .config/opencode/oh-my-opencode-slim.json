@@ -15,8 +15,8 @@
       "orchestrator": {
         "model": [
           {
-            "id": "local/qwen4-35b-a3b-uncensored",
-            "variant": "low"
+            "id": "local/nemochonk-nano-95b-a7b-uncensored",
+            "variant": "medium"
           }
         ],
         "skills": [
@@ -69,7 +69,7 @@
     "local": {
       "orchestrator": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [
           "*"
@@ -80,37 +80,37 @@
           "nextdns",
           "dockhand"
         ],
-        "variant": "high"
+        "variant": "medium"
       },
       "oracle": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "fixer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "designer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [
           "agent-browser"
         ],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "librarian": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [
@@ -118,21 +118,21 @@
           "context7",
           "grep_app"
         ],
-        "variant": "high"
+        "variant": "low"
       },
       "explorer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "observer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
-        "variant": "high"
+        "variant": "low"
       }
     },
     "z-ai": {
@@ -186,55 +186,55 @@
     "local-only": {
       "orchestrator": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [
           "*"
         ],
-        "variant": "high"
+        "variant": "medium"
       },
       "oracle": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "fixer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "designer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [
           "agent-browser"
         ],
         "mcps": [],
-        "variant": "high"
+        "variant": "low"
       },
       "explorer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
         "skills": [],
         "mcps": [
           "context7",
           "gh_grep"
         ],
-        "variant": "high"
+        "variant": "low"
       },
       "observer": {
         "model": [
-          "local/qwen4-35b-a3b-uncensored"
+          "local/nemochonk-nano-95b-a7b-uncensored"
         ],
-        "variant": "high"
+        "variant": "low"
       }
     }
   },
