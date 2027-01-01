@@ -4,7 +4,7 @@
   "model": "local/nemochonk-nano-95b-a7b-uncensored",
   "agents": {
     "title": {
-      "model": "local-title/supra-title-50m"
+      "model": "local-title/prism-caption-3-micro"
     }
   },
   "mcp": {
@@ -537,15 +537,15 @@
       }
     },
     "local-title": {
-      "name": "Local Title (Supra 50M)",
+      "name": "Local Title (Prism 354M)",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
         "baseURL": "http://127.0.0.1:5802/v1",
         "apiKey": "local"
       },
       "models": {
-        "supra-title-50m": {
-          "name": "Supra Title 50M (local)",
+        "prism-caption-3-micro": {
+          "name": "Prism Caption 3 Micro (local)",
           "capabilities": {
             "tools": false,
             "input": [
@@ -556,14 +556,11 @@
             ]
           },
           "limit": {
-            "context": 5120,
+            "context": 4096,
             "output": 24
           },
           "body": {
-            "temperature": 0.4,
-            "top_p": 0.85,
-            "top_k": 40,
-            "repeat_penalty": 1.2
+            "temperature": 0
           }
         }
       }
